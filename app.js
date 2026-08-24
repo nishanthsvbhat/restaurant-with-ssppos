@@ -1,11 +1,11 @@
 /* ═══════════════════════════════════════════════════════
-   NAGARJUNA RESTAURANT — Application Logic
+   NAGS RESTAURANT — Application Logic
    Interactive Menu, Cart, Ordering & Tracker
    ═══════════════════════════════════════════════════════ */
 
 // ── Menu Data ──
 const MENU_DATA = {
-  restaurant: "Nagarjuna Restaurant",
+  restaurant: "Nags Restaurant",
   currency: "INR",
   categories: [
     {
@@ -15,7 +15,7 @@ const MENU_DATA = {
       items: [
         { id: "nag_01", name: "Andhra Vegetarian Meal (Bhojanam)", price: 305, dietary: "veg", description: "Unlimited traditional banana leaf meal with gun powder, ghee, sambar, rasam, and seasonal curries.", is_available: true, preparation_time: 10 },
         { id: "nag_02", name: "Special Non-Veg Combo Meal", price: 425, dietary: "non-veg", description: "Traditional bhojanam paired with signature chicken roast and mutton gravy.", is_available: true, preparation_time: 15 },
-        { id: "nag_03", name: "Nagarjuna Chicken Biryani", price: 380, dietary: "non-veg", description: "Fragrant Andhra spiced basmati rice slow-cooked with tender chicken and boiled egg.", is_available: true, preparation_time: 15 },
+        { id: "nag_03", name: "Nags Chicken Biryani", price: 380, dietary: "non-veg", description: "Fragrant Andhra spiced basmati rice slow-cooked with tender chicken and boiled egg.", is_available: true, preparation_time: 15 },
         { id: "nag_04", name: "Mutton Biryani", price: 445, dietary: "non-veg", description: "Long grain basmati infused with caramelized onions, saffron, and prime mutton cuts.", is_available: true, preparation_time: 15 },
         { id: "nag_05", name: "Mutton Kheema Biriyani", price: 400, dietary: "non-veg", description: "Spiced minced mutton layered with aromatic ghee basmati rice.", is_available: true, preparation_time: 15 },
         { id: "nag_06", name: "Tarkari Biriyani (Veg Biryani)", price: 290, dietary: "veg", description: "Garden fresh vegetables simmered with traditional coastal Andhra spices.", is_available: true, preparation_time: 12 },
@@ -28,7 +28,7 @@ const MENU_DATA = {
       anchor: "starters",
       items: [
         { id: "nag_08", name: "Chicken Sholay Kebab", price: 345, dietary: "non-veg", description: "Deep-fried boneless chicken bites tossed with fiery green chillies and curry leaves.", is_available: true, preparation_time: 15 },
-        { id: "nag_09", name: "Nagarjuna Chicken Roast", price: 350, dietary: "non-veg", description: "Classic pan-roasted chicken coated in roasted black pepper masala.", is_available: true, preparation_time: 15 },
+        { id: "nag_09", name: "Nags Chicken Roast", price: 350, dietary: "non-veg", description: "Classic pan-roasted chicken coated in roasted black pepper masala.", is_available: true, preparation_time: 15 },
         { id: "nag_10", name: "Chicken 65", price: 385, dietary: "non-veg", description: "Crispy fried spiced chicken tossed with yogurt, garlic, and crushed red chillies.", is_available: true, preparation_time: 15 },
         { id: "nag_11", name: "Chicken Lollipop", price: 385, dietary: "non-veg", description: "Crispy chicken winglets tossed in spicy Guntur sauce.", is_available: true, preparation_time: 15 },
         { id: "nag_12", name: "Natu Kodi Fry", price: 365, dietary: "non-veg", description: "Free-range country chicken tossed dry in authentic village spices.", is_available: true, preparation_time: 20 },
@@ -49,7 +49,7 @@ const MENU_DATA = {
       anchor: "curries",
       items: [
         { id: "nag_22", name: "Andhra Chicken Curry (Kodi Koora)", price: 355, dietary: "non-veg", description: "Country-style chicken gravy simmered in poppy seeds, coconut, and green chillies.", is_available: true, preparation_time: 15 },
-        { id: "nag_23", name: "Chicken Nagarjuna Gravy", price: 395, dietary: "non-veg", description: "House-special thick red gravy with tender chicken chunks.", is_available: true, preparation_time: 15 },
+        { id: "nag_23", name: "Chicken Nags Gravy", price: 395, dietary: "non-veg", description: "House-special thick red gravy with tender chicken chunks.", is_available: true, preparation_time: 15 },
         { id: "nag_24", name: "Natu Kodi Curry", price: 400, dietary: "non-veg", description: "Rustic free-range country chicken cooked in an earthen pot style.", is_available: true, preparation_time: 20 },
         { id: "nag_25", name: "Andhra Mutton Curry", price: 410, dietary: "non-veg", description: "Succulent mutton pieces simmered in spicy coriander-based gravy.", is_available: true, preparation_time: 20 },
         { id: "nag_26", name: "Nellore Fish Curry", price: 460, dietary: "non-veg", description: "Tangy coastal fish curry prepared with raw mango and tamarind extract.", is_available: true, preparation_time: 15 },
@@ -89,12 +89,12 @@ const state = {
 
 function loadCart() {
   try {
-    const saved = localStorage.getItem('nagarjuna_cart');
+    const saved = localStorage.getItem('nags_cart') || localStorage.getItem('nagarjuna_cart');
     return saved ? JSON.parse(saved) : [];
   } catch { return []; }
 }
 function saveCart() {
-  localStorage.setItem('nagarjuna_cart', JSON.stringify(state.cart));
+  localStorage.setItem('nags_cart', JSON.stringify(state.cart));
 }
 
 // ══════════════════════════════════
